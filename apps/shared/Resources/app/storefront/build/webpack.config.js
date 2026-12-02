@@ -1,6 +1,5 @@
 const { join } = require('path');
 
-
 module.exports = (params) => {
     return {
         resolve: {
