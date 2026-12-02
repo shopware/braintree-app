@@ -5,7 +5,8 @@
             "expirationDate": "Expiration date (MM/YY)",
             "cvv": "Security code (CVV)",
             "cardholderName": "Card holder name",
-            "postalCode": "Billing postal code"
+            "postalCode": "Billing postal code",
+            "submitError": "Your card could not be processed. Please check your card details or use a different card."
         },
         "noMerchantAccountId": "Braintree is not available for the selected currency"
     }

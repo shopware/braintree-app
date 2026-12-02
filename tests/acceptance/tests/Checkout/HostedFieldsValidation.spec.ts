@@ -77,3 +77,32 @@ test('Customer cannot submit the order with an invalid card number and an expire
     await ShopCustomer.expects(StorefrontCheckoutConfirm.headline).toBeVisible();
     await ShopCustomer.expects(StorefrontCheckoutConfirm.submitOrderButton).toBeEnabled();
 });
+
+test('Customer sees an error when Braintree rejects a card number that passes the field validation.', { tag: ['@Storefront'] }, async ({
+    ShopCustomer,
+    TestDataService,
+    StorefrontCheckoutConfirm,
+    StorefrontBraintreeCardPayment,
+    Login,
+    ProceedToBraintreeCheckout,
+    ConfirmTermsAndConditions,
+    FillBraintreeCard,
+}) => {
+    const product = await TestDataService.createBasicProduct();
+    const customer = await TestDataService.createCustomer();
+
+    await ShopCustomer.attemptsTo(Login(customer));
+    await ShopCustomer.attemptsTo(ProceedToBraintreeCheckout(product));
+    await ShopCustomer.attemptsTo(ConfirmTermsAndConditions());
+    // passes the Luhn check, but the sandbox only accepts its test numbers and fails the tokenization
+    await ShopCustomer.attemptsTo(FillBraintreeCard({ number: '4032037602402865', expirationDate: `01/${new Date().getFullYear() + 3}`, cvv: '123' }));
+    await ShopCustomer.expects(StorefrontBraintreeCardPayment.submitErrorAlert).toBeHidden();
+    await submitOrderAndExpectItCancelled(StorefrontCheckoutConfirm);
+
+    await ShopCustomer.expects(StorefrontBraintreeCardPayment.submitErrorAlert).toBeVisible();
+    await ShopCustomer.expects(StorefrontBraintreeCardPayment.submitErrorAlert).toContainText('Your card could not be processed.');
+    await ShopCustomer.expects(StorefrontBraintreeCardPayment.cardNumberField).not.toHaveClass(/is-invalid/);
+
+    await ShopCustomer.expects(StorefrontCheckoutConfirm.headline).toBeVisible();
+    await ShopCustomer.expects(StorefrontCheckoutConfirm.submitOrderButton).toBeEnabled();
+});

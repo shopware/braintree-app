@@ -32,4 +32,8 @@
     &__no-merchant-id {
         color: $red-500;
     }
+
+    &__submit-error .alert {
+        margin-bottom: 0;
+    }
 }
