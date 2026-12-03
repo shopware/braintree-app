@@ -44,10 +44,8 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
 
         numberFieldSelector: '#sw-braintree-payment-method__number',
         cvvFieldSelector: '#sw-braintree-payment-method__cvv',
-        expirationDateFieldSelector:
-            '#sw-braintree-payment-method__expirationDate',
-        cardholderNameFieldSelector:
-            '#sw-braintree-payment-method__cardholderName',
+        expirationDateFieldSelector: '#sw-braintree-payment-method__expirationDate',
+        cardholderNameFieldSelector: '#sw-braintree-payment-method__cardholderName',
         postalCodeFieldSelector: '#sw-braintree-payment-method__postalCode',
 
         cartAmount: 0,
@@ -65,26 +63,13 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         this.config = await this.getClientConfig();
 
         const braintreeClient = await this.createClient();
-        const braintreeHostedFields =
-            await this.createHostedFields(braintreeClient);
+        const braintreeHostedFields = await this.createHostedFields(braintreeClient);
         const braintree3DS = await this.create3DSecure(braintreeClient);
-        const braintreeDataCollector =
-            this.createDataCollector(braintreeClient); // can be resolved later
+        const braintreeDataCollector = this.createDataCollector(braintreeClient); // can be resolved later
 
-        braintreeHostedFields.on(
-            'blur',
-            this.checkValidity.bind(this, braintreeHostedFields)
-        );
-        DomAccess.querySelector(
-            document,
-            this.options.confirmOrderFormSelector
-        ).addEventListener('submit', (event) => {
-            this.onSubmitOrderConfirm(
-                braintreeHostedFields,
-                braintree3DS,
-                braintreeDataCollector,
-                event
-            ).catch(this.resetOnSubmitError.bind(this));
+        braintreeHostedFields.on('blur', this.checkValidity.bind(this, braintreeHostedFields));
+        DomAccess.querySelector(document, this.options.confirmOrderFormSelector).addEventListener('submit', (event) => {
+            this.onSubmitOrderConfirm(braintreeHostedFields, braintree3DS, braintreeDataCollector, event).catch(this.resetOnSubmitError.bind(this));
         });
 
         ElementLoadingIndicatorUtil.remove(this.el);
@@ -97,10 +82,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         const url = new URL('/api/client/config', this.options.baseUrl);
         url.searchParams.append('shop-id', this.options.appShopId);
         url.searchParams.append('currency-id', this.options.currencyId);
-        url.searchParams.append(
-            'sales-channel-id',
-            this.options.salesChannelId
-        );
+        url.searchParams.append('sales-channel-id', this.options.salesChannelId);
         const request = await this._client.post(url.toString());
 
         if (!request.ok) {
@@ -184,12 +166,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
      * @param {Promise<BraintreeDataCollector>} braintreeDataCollector
      * @param {SubmitEvent} event
      */
-    async onSubmitOrderConfirm(
-        braintreeHostedFields,
-        braintree3DS,
-        braintreeDataCollector,
-        event
-    ) {
+    async onSubmitOrderConfirm(braintreeHostedFields, braintree3DS, braintreeDataCollector, event) {
         event.preventDefault();
 
         if (!this.checkSubmitValidity(braintreeHostedFields)) {
@@ -204,15 +181,9 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
             payload = await this.validateWith3DSecure(braintree3DS, payload);
         }
 
-        const braintreeDeviceData = await (
-            await braintreeDataCollector
-        ).getDeviceData();
+        const braintreeDeviceData = await (await braintreeDataCollector).getDeviceData();
 
-        this.setPayloadForSubmit(
-            payload.nonce,
-            braintreeDeviceData,
-            event.target
-        );
+        this.setPayloadForSubmit(payload.nonce, braintreeDeviceData, event.target);
 
         event.target.submit();
     }
@@ -230,13 +201,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         }
 
         let invalid = undefined;
-        for (let field of [
-            'cvv',
-            'number',
-            'expirationDate',
-            'cardholderName',
-            'postalCode',
-        ]) {
+        for (let field of ['cvv', 'number', 'expirationDate', 'cardholderName', 'postalCode']) {
             if (state.fields[field].isValid) {
                 state.fields[field].container.classList.remove('is-invalid');
                 braintreeHostedFields.setMessage({ field, message: '' }); // screen reader
@@ -334,10 +299,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
      * Resets the order confirm button for a new submit
      */
     resetOrderConfirmButton() {
-        const confirmOrderFormButton = DomAccess.querySelector(
-            document,
-            this.options.confirmOrderButtonSelector
-        );
+        const confirmOrderFormButton = DomAccess.querySelector(document, this.options.confirmOrderButtonSelector);
         new ButtonLoadingIndicatorUtil(confirmOrderFormButton).remove();
         confirmOrderFormButton.removeAttribute('disabled');
     }
