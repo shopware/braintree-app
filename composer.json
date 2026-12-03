@@ -17,18 +17,18 @@
         "guzzlehttp/psr7": "^2.7",
         "nelmio/cors-bundle": "^2.5",
         "shopware/app-bundle": "^6.0",
-        "symfony/console": "8.1.*",
-        "symfony/dotenv": "8.1.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
-        "symfony/framework-bundle": "8.1.*",
-        "symfony/http-foundation": "8.1.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-foundation": "8.2.*",
         "symfony/monolog-bundle": "^4.0",
-        "symfony/property-access": "8.1.*",
-        "symfony/psr-http-message-bridge": "8.1.*",
-        "symfony/runtime": "8.1.*",
-        "symfony/serializer": "8.1.*",
-        "symfony/uid": "8.1.*",
-        "symfony/yaml": "8.1.*"
+        "symfony/property-access": "8.2.*",
+        "symfony/psr-http-message-bridge": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/serializer": "8.2.*",
+        "symfony/uid": "8.2.*",
+        "symfony/yaml": "8.2.*"
     },
     "config": {
         "allow-plugins": {
@@ -112,7 +112,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "8.1.*"
+            "require": "8.2.*"
         }
     },
     "require-dev": {
@@ -124,11 +124,11 @@
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-symfony": "^2",
         "phpunit/phpunit": "^13",
-        "symfony/browser-kit": "8.1.*",
-        "symfony/debug-bundle": "8.1.*",
-        "symfony/stopwatch": "8.1.*",
-        "symfony/web-profiler-bundle": "8.1.*",
-        "symplify/phpstan-rules": "14.19.3",
+        "symfony/browser-kit": "8.2.*",
+        "symfony/debug-bundle": "8.2.*",
+        "symfony/stopwatch": "8.2.*",
+        "symfony/web-profiler-bundle": "8.2.*",
+        "symplify/phpstan-rules": "14.19.4",
         "tomasvotruba/type-coverage": "^2"
     }
 }
