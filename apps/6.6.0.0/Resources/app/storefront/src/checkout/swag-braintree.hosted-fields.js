@@ -62,13 +62,9 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
 
         this._client = new AppClient('SwagBraintreeApp');
         // a detached stand-in for themes that copied the template before it had the error
-        this._submitError =
-            this.el.querySelector(this.options.submitErrorSelector) ??
-            document.createElement('div');
+        this._submitError = this.el.querySelector(this.options.submitErrorSelector) ?? document.createElement('div');
         // shown with the checkout's other messages, or next to the fields in themes without them
-        document
-            .querySelector(this.options.checkoutMessagesSelector)
-            ?.append(this._submitError);
+        document.querySelector(this.options.checkoutMessagesSelector)?.append(this._submitError);
 
         this.config = await this.getClientConfig();
 
