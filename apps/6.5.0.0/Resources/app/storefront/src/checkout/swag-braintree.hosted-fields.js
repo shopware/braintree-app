@@ -44,6 +44,8 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         expirationDateFieldSelector: '#sw-braintree-payment-method__expirationDate',
         cardholderNameFieldSelector: '#sw-braintree-payment-method__cardholderName',
         postalCodeFieldSelector: '#sw-braintree-payment-method__postalCode',
+        submitErrorSelector: '.swag-braintree-hosted-fields__submit-error',
+        checkoutMessagesSelector: '.checkout-main .flashbags',
 
         cartAmount: 0,
 
@@ -54,6 +56,10 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         ElementLoadingIndicatorUtil.create(this.el);
 
         this._client = new AppClient('SwagBraintreeApp');
+        // a detached stand-in for themes that copied the template before it had the error
+        this._submitError = this.el.querySelector(this.options.submitErrorSelector) ?? document.createElement('div');
+        // shown with the checkout's other messages, or next to the fields in themes without them
+        document.querySelector(this.options.checkoutMessagesSelector)?.append(this._submitError);
 
         const braintreeClient = await this.createClient();
         const braintreeHostedFields = await this.createHostedFields(braintreeClient);
@@ -148,6 +154,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
      */
     async onSubmitOrderConfirm(braintreeHostedFields, braintree3DS, braintreeDataCollector, event) {
         event.preventDefault();
+        this._submitError.hidden = true;
 
         if (!this.checkSubmitValidity(braintreeHostedFields)) return;
 
@@ -275,5 +282,12 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
 
         this.resetOrderConfirmButton();
         PageLoadingIndicatorUtil.remove();
+
+        // Braintree can reject a card the fields consider valid, e.g. a number that passes the Luhn check
+        this._submitError.hidden = false;
+        this._submitError.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center',
+        });
     }
 }

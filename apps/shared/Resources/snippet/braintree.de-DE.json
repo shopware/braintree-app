@@ -5,7 +5,8 @@
             "expirationDate": "Ablaufdatum (MM/JJ)",
             "cvv": "Sicherheitscode (CVV)",
             "cardholderName": "Name des Karteninhabers",
-            "postalCode": "Postleitzahl"
+            "postalCode": "Postleitzahl",
+            "submitError": "Ihre Karte konnte nicht verarbeitet werden. Bitte prüfen Sie Ihre Kartendaten oder verwenden Sie eine andere Karte."
         },
         "noMerchantAccountId": "Braintree ist nicht für die gewählte Währung verfügbar"
     }

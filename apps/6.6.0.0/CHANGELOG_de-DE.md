@@ -1,6 +1,7 @@
 # 2.3.4
 
 - Behebt ein Problem, bei dem die Kreditkartenfelder nicht geladen wurden, wenn eine fehlgeschlagene Zahlung über die Bestellbearbeitung wiederholt wurde
+- Behebt ein Problem, bei dem der Checkout keinen Fehler anzeigte, wenn Braintree die eingegebene Karte abgelehnt hat
 
 # 2.3.3
 
