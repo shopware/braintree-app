@@ -61,7 +61,7 @@ jobs:
       - name: Build admin iframe
         run: npm run build
 
-      - uses: shopware/shopware-cli-action@v2
+      - uses: shopware/shopware-cli-action@v3
 
       - name: Generate app secret
         run: |
@@ -217,7 +217,7 @@ jobs:
           # AES-256 including the file names, where zip -P would only apply the breakable ZipCrypto
           7z a -mhe=on -p"$ARTIFACT_PASSWORD" "$RUNNER_TEMP/test-results.7z" .
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: acceptance-test-result-${{ matrix.app-version }}
