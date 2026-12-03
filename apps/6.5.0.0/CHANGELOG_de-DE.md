@@ -1,19 +1,19 @@
 # 1.0.6
 
-* Behebt ein Problem, bei dem die Kreditkartenfelder nicht geladen wurden, wenn eine fehlgeschlagene Zahlung über die Bestellbearbeitung wiederholt wurde
+- Behebt ein Problem, bei dem die Kreditkartenfelder nicht geladen wurden, wenn eine fehlgeschlagene Zahlung über die Bestellbearbeitung wiederholt wurde
 
 # 1.0.5
 
-* GitHub Release
+- GitHub Release
 
 # 1.0.4
 
-* Fehlerbehebungen für Erstrelease
+- Fehlerbehebungen für Erstrelease
 
 # 1.0.2
 
-* Fehlerbehebungen für Erstrelease
+- Fehlerbehebungen für Erstrelease
 
 # 1.0.0
 
-* Erste Veröffentlichung der Braintree App
+- Erste Veröffentlichung der Braintree App
