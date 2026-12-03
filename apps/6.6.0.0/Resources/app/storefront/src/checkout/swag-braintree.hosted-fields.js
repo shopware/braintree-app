@@ -48,6 +48,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         cardholderNameFieldSelector: '#sw-braintree-payment-method__cardholderName',
         postalCodeFieldSelector: '#sw-braintree-payment-method__postalCode',
         submitErrorSelector: '.swag-braintree-hosted-fields__submit-error',
+        checkoutMessagesSelector: '.checkout-main .flashbags',
 
         cartAmount: 0,
 
@@ -64,6 +65,10 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         this._submitError =
             this.el.querySelector(this.options.submitErrorSelector) ??
             document.createElement('div');
+        // shown with the checkout's other messages, or next to the fields in themes without them
+        document
+            .querySelector(this.options.checkoutMessagesSelector)
+            ?.append(this._submitError);
 
         this.config = await this.getClientConfig();
 

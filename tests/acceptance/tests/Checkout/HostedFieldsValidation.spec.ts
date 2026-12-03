@@ -100,7 +100,6 @@ test('Customer sees an error when Braintree rejects a card number that passes th
     await submitOrderAndExpectItCancelled(StorefrontCheckoutConfirm);
 
     await ShopCustomer.expects(StorefrontBraintreeCardPayment.submitErrorAlert).toBeVisible();
-    await ShopCustomer.expects(StorefrontBraintreeCardPayment.submitErrorAlert).toContainText('Your card could not be processed.');
     await ShopCustomer.expects(StorefrontBraintreeCardPayment.cardNumberField).not.toHaveClass(/is-invalid/);
 
     await ShopCustomer.expects(StorefrontCheckoutConfirm.headline).toBeVisible();
