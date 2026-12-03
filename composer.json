@@ -24,8 +24,8 @@
         "symfony/http-foundation": "8.1.*",
         "symfony/monolog-bundle": "^4.0",
         "symfony/property-access": "8.1.*",
-        "symfony/psr-http-message-bridge": "8.1.*",
-        "symfony/runtime": "8.1.*",
+        "symfony/psr-http-message-bridge": "8.2.*",
+        "symfony/runtime": "8.2.*",
         "symfony/serializer": "8.1.*",
         "symfony/uid": "8.1.*",
         "symfony/yaml": "8.1.*"
@@ -124,11 +124,11 @@
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-symfony": "^2",
         "phpunit/phpunit": "^13",
-        "symfony/browser-kit": "8.1.*",
+        "symfony/browser-kit": "8.2.*",
         "symfony/debug-bundle": "8.1.*",
         "symfony/stopwatch": "8.1.*",
         "symfony/web-profiler-bundle": "8.1.*",
-        "symplify/phpstan-rules": "14.19.3",
+        "symplify/phpstan-rules": "14.19.4",
         "tomasvotruba/type-coverage": "^2"
     }
 }
