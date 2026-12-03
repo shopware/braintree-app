@@ -1,0 +1,3 @@
+# shopware-cli runs Prettier with its own config, so this is the only way to stop it from wrapping at 80 columns.
+[*]
+max_line_length = off

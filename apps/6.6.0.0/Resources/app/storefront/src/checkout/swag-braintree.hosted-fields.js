@@ -52,8 +52,8 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
 
         customFields: {},
 
-        baseUrl: 'https://braintree.shopware.com'
-    }
+        baseUrl: 'https://braintree.shopware.com',
+    };
 
     async init() {
         ElementLoadingIndicatorUtil.create(this.el);
@@ -68,11 +68,9 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         const braintreeDataCollector = this.createDataCollector(braintreeClient); // can be resolved later
 
         braintreeHostedFields.on('blur', this.checkValidity.bind(this, braintreeHostedFields));
-        DomAccess.querySelector(document, this.options.confirmOrderFormSelector)
-            .addEventListener('submit', (event) => {
-                this.onSubmitOrderConfirm(braintreeHostedFields, braintree3DS, braintreeDataCollector, event)
-                    .catch(this.resetOnSubmitError.bind(this))
-            });
+        DomAccess.querySelector(document, this.options.confirmOrderFormSelector).addEventListener('submit', (event) => {
+            this.onSubmitOrderConfirm(braintreeHostedFields, braintree3DS, braintreeDataCollector, event).catch(this.resetOnSubmitError.bind(this));
+        });
 
         ElementLoadingIndicatorUtil.remove(this.el);
     }
@@ -88,7 +86,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
         const request = await this._client.post(url.toString());
 
         if (!request.ok) {
-            throw new Error(await request.text())
+            throw new Error(await request.text());
         }
 
         return await request.json();
@@ -132,7 +130,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
                     selector: this.options.postalCodeFieldSelector,
                     placeholder: this.options.placeholders.postalCode,
                     prefill: this.options.postalCode,
-                }
+                },
             },
         });
     }
@@ -144,7 +142,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
     create3DSecure(client) {
         return Braintree3DSecure.create({
             client,
-            version: 2
+            version: 2,
         }).catch((error) => {
             if (this.config.threeDS.enforced) {
                 throw error;
@@ -302,7 +300,7 @@ export default class SwagBraintreeHostedFields extends PluginBaseClass {
      */
     resetOrderConfirmButton() {
         const confirmOrderFormButton = DomAccess.querySelector(document, this.options.confirmOrderButtonSelector);
-        (new ButtonLoadingIndicatorUtil(confirmOrderFormButton)).remove();
+        new ButtonLoadingIndicatorUtil(confirmOrderFormButton).remove();
         confirmOrderFormButton.removeAttribute('disabled');
     }
 
