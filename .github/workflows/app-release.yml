@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Shopware version to deploy
+        description: Shopware version to release
         required: true
         type: choice
         options:
@@ -11,18 +11,46 @@ on:
           - 6.6.0.0
           - 6.5.0.0
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      APP_DIR: apps/${{ inputs.version }}
+      APP_ZIP: SwagBraintreeApp-${{ inputs.version }}.zip
     steps:
       - uses: actions/checkout@v7
+
       - uses: ./.github/actions/setup-apps
-      - uses: shopware/github-actions/store-release@main
+
+      - uses: ./.github/actions/app-build-zip
         with:
-          skipCheckout: true
-          disableGit: true
-          extensionName: SwagBraintreeApp
-          accountUser: ${{ secrets.SHOPWARE_ACCOUNT_USER }}
-          accountPassword: ${{ secrets.SHOPWARE_ACCOUNT_PASSWORD }}
-          ghToken: ${{ secrets.GITHUB_TOKEN }}
-          path: ./apps/${{ inputs.version }}
+          version: ${{ inputs.version }}
+
+      - name: Upload to Shopware Store
+        run: shopware-cli account producer extension upload "$APP_ZIP"
+        env:
+          SHOPWARE_CLI_ACCOUNT_CLIENT_ID: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_ID }}
+          SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET }}
+
+      - name: Create tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Only the newest app line should be shown as the repository's latest release
+          LATEST: ${{ inputs.version == '6.7.0.0' }}
+        run: |
+          app_version="$(shopware-cli extension get-version "$APP_DIR")"
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$app_version" > /dev/null; then
+            echo "::notice::Tag $app_version already exists, skipping tag and GitHub release"
+            exit 0
+          fi
+
+          shopware-cli extension get-changelog "$APP_DIR" > changelog.md
+          gh release create "$app_version" "$APP_ZIP" \
+            --target "$GITHUB_SHA" \
+            --title "$app_version" \
+            --notes-file changelog.md \
+            --latest="$LATEST"
