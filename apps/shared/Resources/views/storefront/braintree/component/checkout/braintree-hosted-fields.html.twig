@@ -29,5 +29,13 @@
     <div id="sw-braintree-payment-method__cardholderName" class="form-control"></div>
 
     <div id="sw-braintree-payment-method__postalCode" class="form-control"></div>
+
+    {# a wrapper, because the alert's display utility class would override the hidden attribute #}
+    <div class="swag-braintree-hosted-fields__submit-error" hidden>
+        {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+            type: 'danger',
+            content: 'braintree.hosted-fields.submitError'|trans,
+        } %}
+    </div>
 </div>
 {% endblock %}

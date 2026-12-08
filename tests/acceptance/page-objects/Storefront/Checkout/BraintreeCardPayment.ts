@@ -19,6 +19,9 @@ export class BraintreeCardPayment {
     public readonly cardholderNameField: Locator;
     public readonly postalCodeField: Locator;
 
+    /** The app's notice that Braintree rejected the card although the fields considered it valid, shown with the checkout's messages */
+    public readonly submitErrorAlert: Locator;
+
     public readonly threeDSecureChallengeCodeInput: Locator;
     public readonly threeDSecureChallengeSubmitButton: Locator;
 
@@ -34,6 +37,8 @@ export class BraintreeCardPayment {
         this.cvvField = page.locator('#sw-braintree-payment-method__cvv');
         this.cardholderNameField = page.locator('#sw-braintree-payment-method__cardholderName');
         this.postalCodeField = page.locator('#sw-braintree-payment-method__postalCode');
+
+        this.submitErrorAlert = page.locator('.checkout-main .flashbags').getByRole('alert').filter({ hasText: 'Your card could not be processed.' });
 
         // Cardinal renders the 3D Secure challenge of the sandbox issuer in a cross-origin iframe inside its modal
         const threeDSecureChallenge = page.locator('#Cardinal-CCA-IFrame').contentFrame();
