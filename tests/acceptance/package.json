@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@playwright/test": "^1.62.1",
-    "@shopware-ag/acceptance-test-suite": "12.28.0"
+    "@shopware-ag/acceptance-test-suite": "12.28.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
