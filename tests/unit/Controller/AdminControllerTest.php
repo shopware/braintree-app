@@ -6,6 +6,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Swag\Braintree\Controller\AdminController;
 use Swag\Braintree\Entity\ShopEntity;
+use Swag\Braintree\Framework\Request\ShopResolver;
 use Swag\Braintree\Framework\Service\HmrService;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\HttpFoundation\Cookie;
@@ -49,7 +50,7 @@ class AdminControllerTest extends TestCase
         $session
             ->expects(static::once())
             ->method('set')
-            ->with('shop-id', $this->shop->getShopId());
+            ->with(ShopResolver::SHOP_ID, $this->shop->getShopId());
 
         $controller->adminSdk($session, $this->shop);
     }
