@@ -117,7 +117,7 @@ class ShopResolverTest extends TestCase
     {
         $request = new Request();
         $request->setSession(new Session(new MockArraySessionStorage()));
-        $request->getSession()->set('shop-id', 'shopId');
+        $request->getSession()->set(ShopResolver::SHOP_ID, 'shopId');
 
         $shop = new ShopEntity('shopId', 'shopUrl', 'shopSecret');
 

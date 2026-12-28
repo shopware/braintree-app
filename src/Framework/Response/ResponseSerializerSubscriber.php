@@ -13,6 +13,17 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 class ResponseSerializerSubscriber implements EventSubscriberInterface
 {
+    private const IGNORED_ATTRIBUTES = [
+        '__initializer__',
+        '__cloner__',
+        '__isInitialized__',
+        'shopSecret',
+        'shopClientId',
+        'shopClientSecret',
+        'pendingShopSecret',
+        'previousShopSecret',
+    ];
+
     public function __construct(
         private readonly SerializerInterface $serializer,
     ) {
@@ -36,7 +47,7 @@ class ResponseSerializerSubscriber implements EventSubscriberInterface
             'json',
             [
                 EntityNormalizer::ORIGINAL_DATA => \is_array($result) ? current($result) : $result,
-                AbstractNormalizer::IGNORED_ATTRIBUTES => ['__initializer__', '__cloner__', '__isInitialized__'],
+                AbstractNormalizer::IGNORED_ATTRIBUTES => self::IGNORED_ATTRIBUTES,
             ]
         );
 

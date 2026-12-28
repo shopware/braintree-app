@@ -44,7 +44,16 @@ class ResponseSerializerSubscriberTest extends TestCase
             ->method('serialize')
             ->with($result, 'json', [
                 EntityNormalizer::ORIGINAL_DATA => $result,
-                AbstractNormalizer::IGNORED_ATTRIBUTES => ['__initializer__', '__cloner__', '__isInitialized__'],
+                AbstractNormalizer::IGNORED_ATTRIBUTES => [
+                    '__initializer__',
+                    '__cloner__',
+                    '__isInitialized__',
+                    'shopSecret',
+                    'shopClientId',
+                    'shopClientSecret',
+                    'pendingShopSecret',
+                    'previousShopSecret',
+                ],
             ])
             ->willReturn('{"foo":"bar"}');
 

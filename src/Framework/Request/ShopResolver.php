@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 class ShopResolver
 {
-    public const SHOP_ID = 'shop-id';
+    public const SHOP_ID = 'admin-shop-id';
 
     /**
      * @param ShopRepositoryInterface<ShopInterface> $shopRepository

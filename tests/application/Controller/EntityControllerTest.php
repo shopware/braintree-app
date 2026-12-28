@@ -30,11 +30,13 @@ class EntityControllerTest extends WebTestCase
 
         static::assertArrayHasKey('shopId', $shop);
         static::assertArrayHasKey('shopUrl', $shop);
-        static::assertArrayHasKey('shopSecret', $shop);
 
         static::assertSame(Ids::get('shop'), $shop['shopId']);
         static::assertSame('https://shop.example.com', $shop['shopUrl']);
-        static::assertSame(Ids::get('shop-secret'), $shop['shopSecret']);
+
+        foreach (['shopSecret', 'shopClientId', 'shopClientSecret', 'pendingShopSecret', 'previousShopSecret'] as $field) {
+            static::assertArrayNotHasKey($field, $shop);
+        }
     }
 
     public function testGetShopEntityWithNonExistentShop(): void
