@@ -128,7 +128,7 @@
         "symfony/debug-bundle": "8.2.*",
         "symfony/stopwatch": "8.2.*",
         "symfony/web-profiler-bundle": "8.2.*",
-        "symplify/phpstan-rules": "14.19.4",
+        "symplify/phpstan-rules": "14.22.1",
         "tomasvotruba/type-coverage": "^2"
     }
 }
