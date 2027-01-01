@@ -15,19 +15,19 @@
     "tsc": "tsc --noEmit"
   },
   "dependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.66.1",
     "@shopware-ag/acceptance-test-suite": "12.28.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^6.0.1",
-    "@types/node": "^26.6.11",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/node": "^26.6.12",
     "dotenv": "^18.0.10",
-    "eslint": "^10.16.0",
-    "eslint-plugin-playwright": "^2.12.2",
-    "globals": "^17.14.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "globals": "^17.15.1",
     "jiti": "^2.7.0",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript": "~7.1.2",
+    "typescript-eslint": "^8.79.0"
   }
 }
